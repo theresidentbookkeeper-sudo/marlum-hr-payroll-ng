@@ -87,34 +87,34 @@ function barChart(items,opts){
   const W=640,H=230,pl=48,pr=10,pt=14,pb=34;const max=Math.max.apply(null,items.map(i=>Math.max(i.a||0,i.b||0)))||1;
   const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(max)));const f=max/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p})();
   const bw=(W-pl-pr)/items.length;let g='';
-  for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e8edf4"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${NGN_SHORT(nice*i/4)}</text>`}
+  for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#ece8e4"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${NGN_SHORT(nice*i/4)}</text>`}
   items.forEach((it,i)=>{
     const x=pl+i*bw,hh=(H-pt-pb);const bh=(it.a||0)/nice*hh,bh2=(it.b||0)/nice*hh;
     const w=Math.min(34,bw*.34);
-    g+=`<rect x="${x+bw/2-w-2}" y="${pt+hh-bh2}" width="${w}" height="${bh2}" rx="5" fill="#cfd8f7"><title>${ESC(it.label)} gross ${NGN(it.b)}</title></rect>`;
+    g+=`<rect x="${x+bw/2-w-2}" y="${pt+hh-bh2}" width="${w}" height="${bh2}" rx="5" fill="#cfe0d6"><title>${ESC(it.label)} gross ${NGN(it.b)}</title></rect>`;
     g+=`<rect x="${x+bw/2+2}" y="${pt+hh-bh}" width="${w}" height="${bh}" rx="5" fill="url(#v30g1)"><title>${ESC(it.label)} net ${NGN(it.a)}</title></rect>`;
     g+=`<text x="${x+bw/2}" y="${H-12}" text-anchor="middle">${ESC(it.label)}</text>`;
   });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ESC(opts.label||'bar chart')}"><defs><linearGradient id="v30g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#14b887"/><stop offset="1" stop-color="#0b8a65"/></linearGradient></defs>${g}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ESC(opts.label||'bar chart')}"><defs><linearGradient id="v30g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3f9170"/><stop offset="1" stop-color="#256349"/></linearGradient></defs>${g}</svg>`;
 }
 function areaChart(pts){
   if(pts.length<2)return '<div class="v30-empty">Not enough approved attendance yet</div>';
   const W=640,H=210,pl=40,pr=12,pt=14,pb=30;const max=Math.max.apply(null,pts.map(p=>p.n))||1;const top=Math.ceil(max/10)*10||10;
   const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Y=v=>pt+(H-pt-pb)*(1-v/top);
-  let g='';for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e8edf4"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${Math.round(top*i/4)}</text>`}
+  let g='';for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#ece8e4"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${Math.round(top*i/4)}</text>`}
   const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.n).toFixed(1)).join(' ');
   const area=line+` L${X(pts.length-1)} ${H-pb} L${X(0)} ${H-pb} Z`;
-  g+=`<path d="${area}" fill="url(#v30g2)"/><path d="${line}" fill="none" stroke="#4457d8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-  pts.forEach((p,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(p.n)}" r="3.5" fill="#fff" stroke="#4457d8" stroke-width="2"><title>${ESC(p.date)}: ${p.n} present</title></circle>`;
+  g+=`<path d="${area}" fill="url(#v30g2)"/><path d="${line}" fill="none" stroke="#4f8a73" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(p.n)}" r="3.5" fill="#fff" stroke="#4f8a73" stroke-width="2"><title>${ESC(p.date)}: ${p.n} present</title></circle>`;
     if(i%Math.ceil(pts.length/7)===0)g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${shortDate(p.date)}</text>`});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Attendance trend"><defs><linearGradient id="v30g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4457d8" stop-opacity=".28"/><stop offset="1" stop-color="#4457d8" stop-opacity="0"/></linearGradient></defs>${g}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Attendance trend"><defs><linearGradient id="v30g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f8a73" stop-opacity=".28"/><stop offset="1" stop-color="#4f8a73" stop-opacity="0"/></linearGradient></defs>${g}</svg>`;
 }
 function donut(parts){
   const tot=parts.reduce((a,p)=>a+p.v,0);if(!tot)return '<div class="v30-empty">No active employees</div>';
   const R=62,C=2*Math.PI*R;let off=0,g='';
   parts.forEach(p=>{const len=p.v/tot*C;g+=`<circle r="${R}" cx="90" cy="90" fill="none" stroke="${p.c}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${ESC(p.l)}: ${p.v}</title></circle>`;off+=len});
-  const svg=`<svg viewBox="0 0 180 180" role="img" aria-label="Workforce mix">${g}<text x="90" y="88" text-anchor="middle" style="font:700 26px Sora,sans-serif;fill:#0f1c2e">${tot}</text><text x="90" y="108" text-anchor="middle">active staff</text></svg>`;
-  const leg='<div class="v30-legend" style="flex-direction:column;gap:9px">'+parts.map(p=>`<span><i style="background:${p.c}"></i>${ESC(p.l)} <b style="color:#0f1c2e">${p.v}</b> (${Math.round(p.v/tot*100)}%)</span>`).join('')+'</div>';
+  const svg=`<svg viewBox="0 0 180 180" role="img" aria-label="Workforce mix">${g}<text x="90" y="88" text-anchor="middle" style="font:700 26px Sora,sans-serif;fill:#24302a">${tot}</text><text x="90" y="108" text-anchor="middle">active staff</text></svg>`;
+  const leg='<div class="v30-legend" style="flex-direction:column;gap:9px">'+parts.map(p=>`<span><i style="background:${p.c}"></i>${ESC(p.l)} <b style="color:#24302a">${p.v}</b> (${Math.round(p.v/tot*100)}%)</span>`).join('')+'</div>';
   return `<div class="v30-donut-wrap">${svg}${leg}</div>`;
 }
 function hbars(rows,color){
@@ -149,10 +149,10 @@ const renderAnalytics=safe(function(){
       <div class="v30-kpi ro"><span class="ico">${ico('alert')}</span><div class="k">Loans outstanding</div><div class="v">${NGN_SHORT(ls.out)}</div><div class="s">${ls.count} open loan${ls.count===1?'':'s'} · ${NGN_SHORT(ls.collected)} recovered</div></div>
     </div>
     <div class="v30-charts">
-      <div class="v30-chart v30-c-8"><h4>Payroll by cycle</h4><div class="sub">Gross vs net pay for the last ${recent.length||0} cycles</div>${barChart(recent,{label:'Payroll by cycle'})}<div class="v30-legend"><span><i style="background:#cfd8f7"></i>Gross</span><span><i style="background:#0e9f74"></i>Net</span></div></div>
-      <div class="v30-chart v30-c-4"><h4>Workforce</h4><div class="sub">Active employees by type</div>${donut([{l:'Casual',v:casual,c:'#0e9f74'},{l:'Fixed salary',v:fixed,c:'#4457d8'},{l:'Other',v:Math.max(0,act.length-casual-fixed),c:'#e0a53a'}].filter(p=>p.v>0))}</div>
+      <div class="v30-chart v30-c-8"><h4>Payroll by cycle</h4><div class="sub">Gross vs net pay for the last ${recent.length||0} cycles</div>${barChart(recent,{label:'Payroll by cycle'})}<div class="v30-legend"><span><i style="background:#cfe0d6"></i>Gross</span><span><i style="background:#2f7a5a"></i>Net</span></div></div>
+      <div class="v30-chart v30-c-4"><h4>Workforce</h4><div class="sub">Active employees by type</div>${donut([{l:'Casual',v:casual,c:'#2f7a5a'},{l:'Fixed salary',v:fixed,c:'#b98b73'},{l:'Other',v:Math.max(0,act.length-casual-fixed),c:'#d0a24a'}].filter(p=>p.v>0))}</div>
       <div class="v30-chart v30-c-8"><h4>Attendance</h4><div class="sub">Approved present or half-day entries, latest ${att.length||0} days with data</div>${areaChart(att)}</div>
-      <div class="v30-chart v30-c-4"><h4>Headcount by site</h4><div class="sub">Top locations among active staff</div>${hbars(sites,'linear-gradient(90deg,#4457d8,#8b9cf0)')}</div>
+      <div class="v30-chart v30-c-4"><h4>Headcount by site</h4><div class="sub">Top locations among active staff</div>${hbars(sites,'linear-gradient(90deg,#4f8a73,#a6c7b6)')}</div>
       <div class="v30-chart v30-c-12"><h4>Payroll pipeline</h4><div class="sub">Where each cycle currently sits</div><div class="v30-pipe">${Object.keys(pipe).length?Object.entries(pipe).map(([k,v])=>`<span>${ESC(k)}<b>${v}</b></span>`).join(''):'<span>No cycles yet</span>'}</div></div>
     </div>`;
 },'analytics');
