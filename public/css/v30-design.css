@@ -169,3 +169,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--v30-emerald
 #mainNav .nav-item:not(.active):hover{background:rgba(255,255,255,.07)!important;color:#fff!important}
 #mainNav .nav-item.active{background:linear-gradient(90deg,rgba(143,194,168,.32),rgba(143,194,168,.1))!important;color:#fff!important}
 #mainNav .nav-chevron,#mainNav .nav-group-btn:after{color:#a9cdb9}
+
+/* role badge in header: dark text on its light pill (header span rule made it unreadable) */
+header #marlumAuthRole,header .auth-role{background:#e6f0ea!important;color:#16362a!important;font-weight:700!important;font-size:12px!important;letter-spacing:.02em;border-radius:999px!important;padding:6px 12px!important}
