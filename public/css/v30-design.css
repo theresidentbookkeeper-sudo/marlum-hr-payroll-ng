@@ -172,3 +172,39 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--v30-emerald
 
 /* role badge in header: dark text on its light pill (header span rule made it unreadable) */
 header #marlumAuthRole,header .auth-role{background:#e6f0ea!important;color:#16362a!important;font-weight:700!important;font-size:12px!important;letter-spacing:.02em;border-radius:999px!important;padding:6px 12px!important}
+
+/* ---------- mobile polish (phones) ---------- */
+@media(max-width:650px){
+  header,body>header{display:flex!important;flex-wrap:wrap;align-items:center;padding:10px 12px!important;gap:6px 8px!important}
+  header .mobile-menu{position:static!important;order:0;width:38px;height:38px;flex:0 0 38px;margin:0!important}
+  #marlumHeaderBrand{order:1;flex:1 1 auto;min-width:0;font-size:12px!important;letter-spacing:.07em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #deviceClock{order:2;font-size:12px!important;white-space:nowrap}
+  #marlumAuthBox{order:3;flex:1 1 100%;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;margin:2px 0 0!important;min-width:0}
+  #marlumAuthBox:not([style*="display: none"]){display:flex}
+  header #marlumAuthRole,header .auth-role{font-size:11px!important;padding:4px 10px!important;white-space:nowrap;flex:0 0 auto}
+  #marlumAuthName{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto}
+  #marlumChangePw{font-size:12px;white-space:nowrap;flex:0 0 auto;margin-left:auto}
+  header .auth-signout,#marlumSignOutBtn{font-size:12px!important;padding:6px 12px!important;white-space:nowrap;flex:0 0 auto}
+  #syncStatus{order:4;flex:0 0 auto!important;flex-basis:auto!important;font-size:11px!important;padding:2px 8px!important;margin:0!important}
+  /* dashboard: compact cards */
+  .metric-grid .metric-card,.grid .card{padding:14px 16px!important}
+  .metric{font-size:24px!important;line-height:1.15}
+  .metric-card .label,.card .label{font-size:11px}
+  .v30-kpis{grid-template-columns:1fr 1fr!important;gap:10px}
+  .v30-kpis .metric,.v30-kpi .v{font-size:20px!important}
+  .v30-c-8,.v30-c-4,.v30-c-12{grid-column:1/-1!important}
+}
+
+/* ---------- login screen: phone fit + readable small text ---------- */
+#marlumLogin .login-card .login-section .remember-me,
+#marlumLogin .login-card .remember-me{color:#e8f1ec!important}
+#marlumLogin .login-card .forgot,#marlumLogin .login-card a,#marlumLogin .login-card .forgot-password{color:#d7e8de!important}
+#marlumLogin .login-card .login-foot,#marlumLogin .login-card small{color:#d7e8de!important}
+@media(max-width:650px){
+  #marlumLogin .login-card{width:calc(100% - 28px)!important;max-width:420px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;padding:24px 18px!important}
+  #marlumLogin .login-card .remember-me,#marlumLogin .login-card .forgot,#marlumLogin .login-card a{font-size:12px!important;white-space:nowrap}
+  #marlumLogin .login-card .login-section{padding:20px 14px!important}
+  #marlumLogin .login-card .login-section *:is(small,span,div):not(.remember-me):not(button){color:inherit}
+}
+#marlumLogin .login-card .login-section>div:last-child,#marlumLogin .login-card [class*="foot"]{color:#cfe3d7!important}
+#marlumLogin .login-card .login-note,#authNote{color:#d7e8de!important;opacity:1!important}
