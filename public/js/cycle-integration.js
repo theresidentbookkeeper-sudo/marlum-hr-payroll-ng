@@ -147,7 +147,7 @@
       oldShowEmployeePortalV27(id);
       const modalContent=document.getElementById('modalContent');
       if(!modalContent)return;
-      const table=[...modalContent.querySelectorAll('table')].find(t=>t.previousElementSibling&&t.previousElementSibling.textContent==='My Payslips');
+      const table=[...modalContent.querySelectorAll('table')].find(t=>(()=>{const pv=t.previousElementSibling||(t.parentElement&&t.parentElement.classList.contains('v31-tablewrap')?t.parentElement.previousElementSibling:null);return pv&&pv.textContent==='My Payslips'})());
       if(!table)return;
       const lines=allEmployeeCycleLines(id);
       table.innerHTML=`<tr><th>Period</th><th>Type</th><th>Gross</th><th>Net</th><th>Action</th></tr>

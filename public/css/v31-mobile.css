@@ -1,0 +1,30 @@
+/* v31: tables that work on phones. Every table sits in a horizontal scroller; under 640px each row becomes a stacked card. */
+.v31-tablewrap{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.v31-tablewrap>table{display:table!important;width:100%;min-width:100%;white-space:nowrap;margin:0!important;overflow:visible!important}
+.v31-tablewrap>table th,.v31-tablewrap>table td{white-space:nowrap}
+
+@media screen and (max-width:639px){
+  .v31-tablewrap{overflow-x:visible;background:none}
+  .v31-tablewrap>table.v31-stack,table.v31-stack{display:block!important;width:100%!important;min-width:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;font-size:13px!important;white-space:normal!important}
+  table.v31-stack thead,table.v31-stack tr.v31-hr{display:none!important}
+  table.v31-stack tbody,table.v31-stack tfoot{display:block!important;width:100%}
+  table.v31-stack tr{display:block!important;background:#fff;border:1px solid #e5e1dd;border-radius:14px;margin:0 0 12px;padding:4px 14px;box-shadow:0 1px 3px rgba(22,54,42,.06)}
+  table.v31-stack td,table.v31-stack th{display:flex!important;justify-content:space-between;align-items:flex-start;gap:14px;width:auto!important;min-width:0!important;padding:7px 0!important;border:0!important;border-bottom:1px solid #f0ece8!important;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere;font-size:13px!important;background:none!important;color:inherit}
+  table.v31-stack tr>*:last-child{border-bottom:0!important}
+  table.v31-stack td::before,table.v31-stack th::before{content:attr(data-label);flex:0 0 40%;max-width:46%;text-align:left;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#6b766f;overflow-wrap:normal}
+  table.v31-stack td[data-label=""]::before,table.v31-stack th[data-label=""]::before{display:none}
+  table.v31-stack td[colspan]{display:block!important;text-align:center!important}
+  table.v31-stack td>input,table.v31-stack td>select,table.v31-stack td>textarea{max-width:58%;min-width:0;margin:0}
+  table.v31-stack td>button,table.v31-stack td .btn{margin:2px 0 2px 6px}
+  table.v31-stack td[data-label="Action"],table.v31-stack td[data-label="Actions"],table.v31-stack td:has(>button){flex-wrap:wrap;justify-content:flex-start!important;text-align:left!important;gap:6px}
+  table.v31-stack td[data-label="Action"]::before,table.v31-stack td[data-label="Actions"]::before,table.v31-stack td:has(>button)::before{flex:0 0 100%;max-width:100%}
+  table.v31-stack td>button,table.v31-stack td .btn{margin:0!important;padding:8px 14px!important;font-size:12px!important}
+}
+@media screen and (max-width:1023px){
+  /* keep the page clear of the floating assistant button and let every page scroll to its end */
+  html,body{height:auto!important;min-height:100%;overflow-y:auto!important}
+  body:not(.mobile-nav-open){overflow-y:auto!important}
+  main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+  .v30-fab{transition:transform .25s ease,opacity .25s ease}
+  body.v31-fab-hide .v30-fab{transform:translateY(110px);opacity:0;pointer-events:none}
+}
