@@ -193,7 +193,10 @@ function parseCSV(text){
 function loadXLSX(){return new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>rej(new Error('Could not load the Excel reader (check internet). Save the sheet as CSV and upload that instead.'));document.head.appendChild(s)})}
 async function fileToRows(file){
   if(/\.(xlsx|xls)$/i.test(file.name)){const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array'});return X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''})}
-  return parseCSV(await file.text());
+  if(/^image\//i.test(file.type)||/\.(jpe?g|png|gif|webp|heic|bmp|pdf|docx?)$/i.test(file.name))throw new Error('That looks like a photo or document, not a spreadsheet. This check reads Excel (.xlsx) or CSV files only, so a photo of a handwritten sheet cannot be read here. Type or send the sheet to Claude to be turned into a spreadsheet first.');
+  const txt=await file.text();
+  if((txt.match(/\uFFFD/g)||[]).length>20)throw new Error('This file is not a readable spreadsheet. Please upload an Excel (.xlsx) or CSV file.');
+  return parseCSV(txt);
 }
 function analyseSheet(rows){
   const d=getDB();let h=rows.findIndex(r=>r.some(c=>COLS.test(String(c))&&String(c).length<30));if(h<0)h=0;
