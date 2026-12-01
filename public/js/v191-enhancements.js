@@ -206,7 +206,7 @@
       <label>Approved Amount<input id="elAmount" type="number" min="0" step="0.01" value="${l.approvedAmount}"></label>
       <label>Monthly Deduction<input id="elMonthly" type="number" min="0" step="0.01" value="${l.monthlyDeduction}"></label>
       <label>Outstanding Balance<input id="elOutstanding" type="number" min="0" step="0.01" value="${l.outstanding}"></label>
-      <label>Status<select id="elStatus"><option ${l.status==='Active'?'selected':''}>Active</option><option ${l.status==='Paid Off'?'selected':''}>Paid Off</option><option ${l.status==='Cancelled'?'selected':''}>Cancelled</option></select></label>
+      <label>Status<select id="elStatus"><option ${l.status==='Active'?'selected':''}>Active</option><option ${l.status==='On Hold'?'selected':''}>On Hold</option><option ${l.status==='Paid Off'?'selected':''}>Paid Off</option><option ${l.status==='Cancelled'?'selected':''}>Cancelled</option></select></label>
     </div>
     <p class="label">Changes here update the loan record, the linked payroll deduction (so future payroll cycles deduct the correct amount), and this employee's own Employee Self-Service portal — all three stay in sync.</p>
     <div class="toolbar"><button class="btn primary" onclick="saveEditLoan('${esc0(loanId)}')">Save Changes</button><button class="btn secondary" onclick="closeModal()">Cancel</button></div>`);
